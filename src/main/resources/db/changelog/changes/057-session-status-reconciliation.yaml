@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 057-session-status-reconciliation
+      author: codex
+      changes:
+        - sql:
+            sql: UPDATE class_sessions cs SET cs.status = 'COMPLETED' WHERE cs.status IN ('UPCOMING', 'SCHEDULED', 'ONGOING') AND (EXISTS (SELECT 1 FROM teaching_logs tl WHERE tl.session_id = cs.id) OR EXISTS (SELECT 1 FROM attendance_records ar WHERE ar.session_id = cs.id))
+        - sql:
+            sql: UPDATE class_sessions SET status = 'OVERDUE' WHERE status IN ('UPCOMING', 'SCHEDULED') AND session_date < CURRENT_DATE()

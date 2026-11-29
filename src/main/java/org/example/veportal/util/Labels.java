@@ -17,6 +17,7 @@ public final class Labels {
     public static String of(SessionStatus status) {
         return switch (status) {
             case UPCOMING, SCHEDULED -> "Scheduled";
+            case OVERDUE -> "Overdue";
             case ONGOING -> "Ongoing";
             case COMPLETED -> "Completed";
             case CLOSED -> "Closed";
@@ -27,6 +28,7 @@ public final class Labels {
     public static SessionStatus toSessionStatus(String label) {
         return switch (label) {
             case "Upcoming", "Scheduled" -> SessionStatus.SCHEDULED;
+            case "Overdue" -> SessionStatus.OVERDUE;
             case "Ongoing" -> SessionStatus.ONGOING;
             case "Completed" -> SessionStatus.COMPLETED;
             case "Closed" -> SessionStatus.CLOSED;
@@ -126,6 +128,7 @@ public final class Labels {
             case MATERIAL -> "material";
             case PARTICIPATION -> "participation";
             case TASK -> "task";
+            case SESSION -> "session";
             case GROUP_MAPPING -> "group mapping";
         };
     }

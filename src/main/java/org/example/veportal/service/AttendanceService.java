@@ -101,6 +101,7 @@ public class AttendanceService {
         }
 
         List<AttendanceRecord> allRecords = attendanceRepository.findWithStudentBySessionId(session.getId());
+        session.setStatus(org.example.veportal.entity.SessionStatus.COMPLETED);
         long present = allRecords.stream().filter(r -> r.getStatus() == AttendanceStatus.PRESENT).count();
         Double percent = Percent.of(present, allRecords.size());
 

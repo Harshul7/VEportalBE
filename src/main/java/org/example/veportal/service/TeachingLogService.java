@@ -75,6 +75,7 @@ public class TeachingLogService {
         }
         log.setUpdatedByUser(currentUser);
         teachingLogRepository.save(log);
+        session.setStatus(org.example.veportal.entity.SessionStatus.COMPLETED);
 
         activityService.record(currentUser,
                 org.example.veportal.entity.ActivityKind.LOG,

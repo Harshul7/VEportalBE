@@ -8,6 +8,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Comparator;
+import java.util.Objects;
 import org.example.veportal.dto.ApiResponse;
 import org.example.veportal.dto.PagedResult;
 import org.example.veportal.config.AppProperties;
@@ -1146,12 +1148,24 @@ public class AdminController {
         return ResponseEntity.ok(ApiResponse.success(taAssignmentHistoryRepository.findByGroupIdOrderByAssignedAtDesc(groupId).stream().map(h -> new TaAssignmentHistoryItem(h.getId(), h.getTeachingAssistant().getId(), h.getTeachingAssistant().getFullName(), h.getAssignedAt(), h.getEndedAt(), h.getStatus(), h.getReason())).toList(), "TA assignment history retrieved"));
     }
 
+    @GetMapping("/course-groups/{groupId}/sessions")
+    @Transactional(readOnly = true)
+    public ResponseEntity<ApiResponse<GroupSessionDetail>> groupSessions(@PathVariable Long groupId) {
+        CourseGroup group = courseGroupRepository.findById(groupId).orElse(null);
+        if (group == null) return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.error("Group not found"));
+        List<GroupSessionDetailItem> sessions = sessionRepository.findByGroupIdOrderBySessionDateAscStartTimeAsc(groupId).stream()
+                .map(session -> new GroupSessionDetailItem(session.getId(), session.getSessionNumber(), session.getSessionDate(), session.getStartTime(), session.getEndTime(), session.getTitle() == null ? session.getTopic() : session.getTitle(), session.getTopic(), session.getStatus().name(), session.getRoom(), session.getFaculty() == null ? null : session.getFaculty().getFullName(), session.getChapter() == null ? null : session.getChapter().getTitle(), session.getDescription()))
+                .toList();
+        return ResponseEntity.ok(ApiResponse.success(new GroupSessionDetail(group.getId(), group.getName(), group.getCourse().getCode(), group.getCourse().getName(), group.getMentor() == null ? null : group.getMentor().getFullName(), group.getTeachingAssistant() == null ? null : group.getTeachingAssistant().getFullName(), sessions), "Group sessions retrieved"));
+    }
+
     @GetMapping("/course-groups/{groupId}/assignment-timeline")
+    @Transactional(readOnly = true)
     public ResponseEntity<ApiResponse<List<GroupAssignmentTimelineItem>>> assignmentTimeline(@PathVariable Long groupId) {
         CourseGroup group = courseGroupRepository.findById(groupId).orElse(null);
         if (group == null) return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.error("Group not found"));
         List<GroupAssignmentTimelineItem> timeline = activityLogRepository
-                .findByKindAndGroupNameAndCourseIdOrderByCreatedAtDesc(ActivityKind.GROUP_MAPPING, group.getName(), group.getCourse().getId())
+                .findByKindAndGroupIdOrderByCreatedAtDesc(ActivityKind.GROUP_MAPPING, groupId)
                 .stream().map(log -> new GroupAssignmentTimelineItem(log.getId(), log.getCreatedAt(), log.getContextText(), log.getUser() == null ? "System" : log.getUser().getFullName()))
                 .toList();
         return ResponseEntity.ok(ApiResponse.success(timeline, "Group assignment timeline retrieved"));
@@ -1175,7 +1189,19 @@ public class AdminController {
             if (ta == null || ta.getRole() != Role.TA) return ResponseEntity.ok(ApiResponse.error("Selected teaching assistant was not found"));
             group.setTeachingAssistant(ta);
         }
-        return ResponseEntity.ok(ApiResponse.success(toCourseGroupItem(courseGroupRepository.save(group)), "Group created"));
+        CourseGroup savedGroup = courseGroupRepository.save(group);
+        if (savedGroup.getMentor() != null || savedGroup.getTeachingAssistant() != null) {
+            StringBuilder changes = new StringBuilder();
+            if (savedGroup.getMentor() != null) changes.append("Group Mentor: Not assigned → ").append(displayName(savedGroup.getMentor()));
+            if (savedGroup.getTeachingAssistant() != null) {
+                if (changes.length() > 0) changes.append("; ");
+                changes.append("Teaching Assistant: Not assigned → ").append(displayName(savedGroup.getTeachingAssistant()));
+            }
+            activityService.record(authenticatedUserProvider.currentUser(), ActivityKind.GROUP_MAPPING,
+                    "Group mapping created", changes.toString(), "/admin/mapping?groupId=" + savedGroup.getId(),
+                    savedGroup.getName(), savedGroup.getCourse(), savedGroup);
+        }
+        return ResponseEntity.ok(ApiResponse.success(toCourseGroupItem(savedGroup), "Group created"));
     }
 
     @PutMapping("/course-groups/{groupId}")
@@ -1227,7 +1253,7 @@ public class AdminController {
             }
             activityService.record(authenticatedUserProvider.currentUser(), ActivityKind.GROUP_MAPPING,
                     "Group mapping updated", changes.toString(), "/admin/mapping?groupId=" + groupId,
-                    savedGroup.getName(), savedGroup.getCourse());
+                    savedGroup.getName(), savedGroup.getCourse(), savedGroup);
         }
         return ResponseEntity.ok(ApiResponse.success(toCourseGroupItem(savedGroup), "Group updated"));
     }
@@ -1708,7 +1734,17 @@ public class AdminController {
                 .map(enrollment -> studentRepository.findById(enrollment.getStudentId()).orElse(null))
                 .filter(student -> student != null && student.getStatus() == AccountStatus.ACTIVE)
                 .count();
-        return new CourseGroupItem(group.getId(), group.getName(), mentor == null ? null : mentor.getId(), mentor == null ? null : mentor.getFullName(), mentor == null ? null : mentor.getEmail(), ta == null ? null : ta.getId(), ta == null ? null : ta.getFullName(), ta == null ? null : ta.getEmail(), studentCount);
+        List<GroupSessionItem> sessions = sessionRepository.findByGroupIdOrderBySessionDateAscStartTimeAsc(group.getId()).stream()
+                .map(session -> new GroupSessionItem(session.getId(), session.getSessionDate(), session.getStartTime(), session.getEndTime(), session.getTitle() == null ? session.getTopic() : session.getTitle(), session.getStatus().name(), session.getRoom()))
+                .toList();
+        List<GroupStudentItem> students = courseStudentRepository.findByGroupId(group.getId()).stream()
+                .map(CourseStudent::getStudent)
+                .filter(Objects::nonNull)
+                .filter(student -> student.getStatus() == AccountStatus.ACTIVE)
+                .sorted(Comparator.comparing(Student::getFullName, String.CASE_INSENSITIVE_ORDER))
+                .map(student -> new GroupStudentItem(student.getId(), student.getStudentCode(), student.getFullName(), student.getEmail(), student.getProgramme(), student.getBatch()))
+                .toList();
+        return new CourseGroupItem(group.getId(), group.getName(), mentor == null ? null : mentor.getId(), mentor == null ? null : mentor.getFullName(), mentor == null ? null : mentor.getEmail(), ta == null ? null : ta.getId(), ta == null ? null : ta.getFullName(), ta == null ? null : ta.getEmail(), studentCount, students, sessions);
     }
 
     private void recordTaAssignment(CourseGroup group, UserAccount ta, String reason) {
@@ -1913,7 +1949,11 @@ public class AdminController {
                                       Long academicYearId, String groupName, List<String> groups, Long semesterId) {}
 
     public record CourseGroupRequest(String name, Long mentorId, Long taId) {}
-    public record CourseGroupItem(long id, String name, Long mentorId, String mentorName, String mentorEmail, Long taId, String taName, String taEmail, long studentCount) {}
+    public record CourseGroupItem(long id, String name, Long mentorId, String mentorName, String mentorEmail, Long taId, String taName, String taEmail, long studentCount, List<GroupStudentItem> students, List<GroupSessionItem> sessions) {}
+    public record GroupStudentItem(long id, String rollNumber, String name, String email, String programme, String batch) {}
+    public record GroupSessionItem(long id, LocalDate sessionDate, String startTime, String endTime, String title, String status, String room) {}
+    public record GroupSessionDetail(long groupId, String groupName, String courseCode, String courseName, String mentorName, String teachingAssistantName, List<GroupSessionDetailItem> sessions) {}
+    public record GroupSessionDetailItem(long id, int sessionNumber, LocalDate sessionDate, String startTime, String endTime, String title, String topic, String status, String room, String facultyName, String chapterTitle, String description) {}
     public record TaAssignmentHistoryItem(long id, long taId, String taName, LocalDateTime assignedAt, LocalDateTime endedAt, String status, String reason) {}
     public record GroupAssignmentTimelineItem(long id, LocalDateTime changedAt, String change, String changedBy) {}
 

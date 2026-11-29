@@ -37,6 +37,10 @@ public class ActivityLog extends BaseEntity {
     @JoinColumn(name = "course_id")
     private Course course;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "group_id")
+    private CourseGroup group;
+
     public UserAccount getUser() {
         return user;
     }
@@ -82,4 +86,7 @@ public class ActivityLog extends BaseEntity {
 
     public Course getCourse() { return course; }
     public void setCourse(Course course) { this.course = course; }
+
+    public CourseGroup getGroup() { return group; }
+    public void setGroup(CourseGroup group) { this.group = group; }
 }

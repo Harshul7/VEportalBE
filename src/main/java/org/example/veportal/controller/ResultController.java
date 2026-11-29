@@ -30,7 +30,7 @@ public class ResultController {
         result.setStudent(student);result.setCourse(course);result.setGroup(group);result.setEvaluationStatus(StudentCourseResult.EvaluationStatus.valueOf(request.evaluationStatus()));
         result.setFinalResult(request.finalResult()==null?null:StudentCourseResult.FinalResult.valueOf(request.finalResult()));result.setRemarks(request.remarks());result.setEvaluator(actor);
         if(result.getEvaluationStatus()==StudentCourseResult.EvaluationStatus.FINALIZED && result.getFinalResult() == null) {
-            return ResponseEntity.badRequest().body(ApiResponse.error("A finalized result must contain PASS or FAIL."));
+            return ResponseEntity.badRequest().body(ApiResponse.error("A finalized result must contain PASS, FAIL, or ON_HOLD."));
         }
         return ResponseEntity.ok(ApiResponse.success(toItem(results.save(result)),"Result saved"));
     }
@@ -41,7 +41,7 @@ public class ResultController {
         StudentCourseResult result = results.findByStudentIdAndCourseId(studentId, courseId).orElse(null);
         if (result == null) return ResponseEntity.notFound().build();
         if (result.getEvaluationStatus() != StudentCourseResult.EvaluationStatus.FINALIZED || result.getFinalResult() == null) {
-            return ResponseEntity.badRequest().body(ApiResponse.error("Finalize the evaluation with PASS or FAIL before publishing."));
+            return ResponseEntity.badRequest().body(ApiResponse.error("Finalize the evaluation with PASS, FAIL, or ON_HOLD before publishing."));
         }
         if (result.getPublishedAt() != null) {
             return ResponseEntity.status(409).body(ApiResponse.error("This result is already published."));

@@ -44,6 +44,8 @@ import org.example.veportal.repository.TopicRepository;
 import org.example.veportal.repository.RoomRepository;
 import org.example.veportal.security.AuthenticatedUserProvider;
 import org.example.veportal.service.SessionService;
+import org.example.veportal.service.ActivityService;
+import org.example.veportal.entity.ActivityKind;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -80,6 +82,7 @@ public class FacultyController {
     private final GroupTopicPlanVersionRepository groupTopicPlanVersionRepository;
     private final StudentCourseResultRepository studentCourseResultRepository;
     private final SessionTaskRepository sessionTaskRepository;
+    private final ActivityService activityService;
 
     public FacultyController(AuthenticatedUserProvider authenticatedUserProvider,
                              CourseRepository courseRepository,
@@ -99,7 +102,8 @@ public class FacultyController {
                              GroupTopicPlanRepository groupTopicPlanRepository,
                              GroupTopicPlanVersionRepository groupTopicPlanVersionRepository,
                              StudentCourseResultRepository studentCourseResultRepository,
-                             SessionTaskRepository sessionTaskRepository) {
+                             SessionTaskRepository sessionTaskRepository,
+                             ActivityService activityService) {
         this.authenticatedUserProvider = authenticatedUserProvider;
         this.courseRepository = courseRepository;
         this.sessionRepository = sessionRepository;
@@ -119,6 +123,7 @@ public class FacultyController {
         this.groupTopicPlanVersionRepository = groupTopicPlanVersionRepository;
         this.studentCourseResultRepository = studentCourseResultRepository;
         this.sessionTaskRepository = sessionTaskRepository;
+        this.activityService = activityService;
     }
 
     private List<Course> coursesForCurrentUser(UserAccount currentUser) {
@@ -674,6 +679,9 @@ public class FacultyController {
         session.setFaculty(currentUser);
         session.setStatus(SessionStatus.UPCOMING);
         ClassSession saved = sessionRepository.save(session);
+        activityService.record(currentUser, ActivityKind.SESSION, "Session scheduled",
+                (saved.getTitle() == null ? saved.getTopic() : saved.getTitle()) + " · " + saved.getSessionDate() + " · " + saved.getStartTime() + "–" + saved.getEndTime(),
+                "/class-sessions/" + saved.getId(), group.getName(), course, group);
 
         Chapter chapter = saved.getChapter();
         ClassSessionListItem item = new ClassSessionListItem(
@@ -736,6 +744,9 @@ public class FacultyController {
             session.setRoom(body.room().trim());
         }
         sessionRepository.save(session);
+        activityService.record(user, ActivityKind.SESSION, "Session updated",
+                session.getTitle() + " · " + session.getSessionDate() + " · " + session.getStartTime() + "–" + session.getEndTime(),
+                "/class-sessions/" + session.getId(), group.getName(), session.getCourse(), group);
         return ResponseEntity.ok(ApiResponse.success(null, "Class session updated"));
     }
 
@@ -752,12 +763,17 @@ public class FacultyController {
                 || !sessionTaskRepository.findBySessionIdOrderByStartDateAscIdAsc(sessionId).isEmpty()) {
             return ResponseEntity.status(409).body(ApiResponse.error("This session has attendance or assignments and cannot be deleted. Cancel it instead to preserve academic history."));
         }
+        String sessionDescription = (session.getTitle() == null ? session.getTopic() : session.getTitle()) + " · " + session.getSessionDate();
+        Course sessionCourse = session.getCourse();
+        CourseGroup sessionGroup = session.getGroup();
         try {
             sessionRepository.delete(session);
             sessionRepository.flush();
         } catch (DataIntegrityViolationException ex) {
             return ResponseEntity.status(409).body(ApiResponse.error("This session has related academic records and cannot be deleted. Cancel it instead."));
         }
+        activityService.record(user, ActivityKind.SESSION, "Session deleted", sessionDescription,
+                "/class-sessions", sessionGroup.getName(), sessionCourse, sessionGroup);
         return ResponseEntity.ok(ApiResponse.success(null, "Class session deleted"));
     }
 

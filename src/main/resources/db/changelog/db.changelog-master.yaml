@@ -109,3 +109,7 @@ databaseChangeLog:
       file: db/changelog/changes/054-clean-student-academic-data.yaml
   - include:
       file: db/changelog/changes/055-restore-missing-ve1-chapters.yaml
+  - include:
+      file: db/changelog/changes/056-activity-log-group.yaml
+  - include:
+      file: db/changelog/changes/057-session-status-reconciliation.yaml

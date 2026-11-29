@@ -42,7 +42,7 @@ import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 /** Group-scoped reporting endpoint. Course is context; the group is the access boundary. */
 @RestController
-@RequestMapping("/api/group-mentor/reports")
+@RequestMapping({"/api/group-mentor/reports", "/api/admin/reports"})
 @PreAuthorize("hasAnyRole('GROUP_MENTOR','FACULTY','FACULTY_COORDINATOR','ADMIN','TA')")
 public class GroupReportController {
     private final AuthenticatedUserProvider users;

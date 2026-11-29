@@ -1,0 +1,63 @@
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :resolveMainClassName
+
+> Task :bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-29T16:54:44.409+05:30  INFO 15644 --- [VEPortalBE] [           main] o.example.veportal.VePortalApplication   : Starting VePortalApplication using Java 21.0.12.1 with PID 15644 (C:\Users\91949\IdeaProjects\VEPortalBE\build\classes\java\main started by 91949 in C:\Users\91949\IdeaProjects\VEPortalBE)
+2026-11-29T16:54:44.414+05:30  INFO 15644 --- [VEPortalBE] [           main] o.example.veportal.VePortalApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T16:54:45.168+05:30  INFO 15644 --- [VEPortalBE] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T16:54:45.279+05:30  INFO 15644 --- [VEPortalBE] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 111 ms. Found 32 JPA repository interfaces.
+2026-11-29T16:54:45.945+05:30  INFO 15644 --- [VEPortalBE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-29T16:54:45.961+05:30  INFO 15644 --- [VEPortalBE] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-29T16:54:45.961+05:30  INFO 15644 --- [VEPortalBE] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-29T16:54:46.032+05:30  INFO 15644 --- [VEPortalBE] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1573 ms
+2026-11-29T16:54:46.205+05:30  INFO 15644 --- [VEPortalBE] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-29T16:54:46.365+05:30  INFO 15644 --- [VEPortalBE] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@368424db
+2026-11-29T16:54:46.367+05:30  INFO 15644 --- [VEPortalBE] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-29T16:54:48.312+05:30  INFO 15644 --- [VEPortalBE] [           main] liquibase.changelog                      : Reading from veportal.databasechangelog
+2026-11-29T16:54:48.652+05:30  INFO 15644 --- [VEPortalBE] [           main] liquibase.ui                             : Database is up to date, no changesets to execute
+2026-11-29T16:54:48.654+05:30  INFO 15644 --- [VEPortalBE] [           main] liquibase.changelog                      : Reading from veportal.databasechangelog
+2026-11-29T16:54:48.677+05:30  INFO 15644 --- [VEPortalBE] [           main] liquibase.util                           : UPDATE SUMMARY
+2026-11-29T16:54:48.677+05:30  INFO 15644 --- [VEPortalBE] [           main] liquibase.util                           : Run:                          0
+2026-11-29T16:54:48.677+05:30  INFO 15644 --- [VEPortalBE] [           main] liquibase.util                           : Previously run:              60
+2026-11-29T16:54:48.677+05:30  INFO 15644 --- [VEPortalBE] [           main] liquibase.util                           : Filtered out:                 0
+2026-11-29T16:54:48.677+05:30  INFO 15644 --- [VEPortalBE] [           main] liquibase.util                           : -------------------------------
+2026-11-29T16:54:48.677+05:30  INFO 15644 --- [VEPortalBE] [           main] liquibase.util                           : Total change sets:           60
+2026-11-29T16:54:48.678+05:30  INFO 15644 --- [VEPortalBE] [           main] liquibase.util                           : Update summary generated
+2026-11-29T16:54:48.679+05:30  INFO 15644 --- [VEPortalBE] [           main] liquibase.command                        : Command execution complete
+2026-11-29T16:54:48.762+05:30  INFO 15644 --- [VEPortalBE] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-29T16:54:48.832+05:30  INFO 15644 --- [VEPortalBE] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-29T16:54:49.367+05:30  INFO 15644 --- [VEPortalBE] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T16:54:49.451+05:30  INFO 15644 --- [VEPortalBE] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/veportal?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.46
+	Default catalog/schema: veportal/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29T16:54:51.241+05:30  INFO 15644 --- [VEPortalBE] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T16:54:51.249+05:30  INFO 15644 --- [VEPortalBE] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T16:54:51.311+05:30  INFO 15644 --- [VEPortalBE] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-29T16:54:52.910+05:30  WARN 15644 --- [VEPortalBE] [           main] o.example.veportal.service.MailService   : SMTP is not configured (set VEPORTAL_MAIL_USERNAME / VEPORTAL_MAIL_PASSWORD). Credential emails will be logged instead of sent.
+2026-11-29T16:54:53.530+05:30  INFO 15644 --- [VEPortalBE] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name appUserDetailsService
+2026-11-29T16:54:54.179+05:30  INFO 15644 --- [VEPortalBE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-29T16:54:54.181+05:30  INFO 15644 --- [VEPortalBE] [           main] o.example.veportal.VePortalApplication   : Started VePortalApplication in 10.203 seconds (process running for 10.596)
+2026-11-29T16:54:59.978+05:30  INFO 15644 --- [VEPortalBE] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-29T16:54:59.978+05:30  INFO 15644 --- [VEPortalBE] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-29T16:54:59.979+05:30  INFO 15644 --- [VEPortalBE] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms

@@ -24,5 +24,5 @@ public class StudentCourseResult extends BaseEntity {
     public LocalDateTime getPublishedAt(){return publishedAt;} public void setPublishedAt(LocalDateTime v){publishedAt=v;}
     public String getRemarks(){return remarks;} public void setRemarks(String v){remarks=v;}
     public enum EvaluationStatus { NOT_EVALUATED, IN_PROGRESS, FINALIZED }
-    public enum FinalResult { PASS, FAIL }
+    public enum FinalResult { PASS, FAIL, ON_HOLD }
 }

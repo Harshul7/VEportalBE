@@ -6,5 +6,6 @@ public enum ActivityKind {
     MATERIAL,
     PARTICIPATION,
     TASK,
+    SESSION,
     GROUP_MAPPING
 }

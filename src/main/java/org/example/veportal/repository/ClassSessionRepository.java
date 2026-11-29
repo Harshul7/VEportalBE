@@ -33,6 +33,8 @@ public interface ClassSessionRepository extends JpaRepository<ClassSession, Long
 
     long countByGroupIdAndStatus(Long groupId, SessionStatus status);
 
+    List<ClassSession> findByGroupIdOrderBySessionDateAscStartTimeAsc(Long groupId);
+
     long countByStatus(SessionStatus status);
 
     @Query(value = "select count(*) > 0 from class_sessions where session_date = :sessionDate and status <> 'CANCELLED' and (:sessionId is null or id <> :sessionId) and (group_id = :groupId or faculty_id = :facultyId) and start_time < :endTime and end_time > :startTime", nativeQuery = true)

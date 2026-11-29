@@ -4,6 +4,7 @@ public enum SessionStatus {
     DRAFT,
     SCHEDULED,
     UPCOMING,
+    OVERDUE,
     ONGOING,
     COMPLETED,
     CLOSED
