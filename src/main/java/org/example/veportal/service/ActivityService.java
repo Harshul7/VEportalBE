@@ -66,4 +66,25 @@ public class ActivityService {
         notification.setReadAt(null);
         notificationRepository.save(notification);
     }
+
+    @Transactional
+    public void notifyGroupUsers(CourseGroup group, UserAccount actor, String title, String body, String href) {
+        if (group == null) return;
+        if (group.getMentor() != null && (actor == null || !group.getMentor().getId().equals(actor.getId()))) {
+            notifyUser(group.getMentor(), title, body, href);
+        }
+        if (group.getTeachingAssistant() != null && (actor == null || !group.getTeachingAssistant().getId().equals(actor.getId()))) {
+            notifyUser(group.getTeachingAssistant(), title, body, href);
+        }
+    }
+
+    @Transactional
+    public void notifyAllGroupUsers(CourseGroup group, String title, String body, String href) {
+        if (group == null) return;
+        if (group.getMentor() != null) notifyUser(group.getMentor(), title, body, href);
+        if (group.getTeachingAssistant() != null
+                && (group.getMentor() == null || !group.getTeachingAssistant().getId().equals(group.getMentor().getId()))) {
+            notifyUser(group.getTeachingAssistant(), title, body, href);
+        }
+    }
 }

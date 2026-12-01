@@ -1,0 +1,37 @@
+databaseChangeLog:
+  - changeSet:
+      id: 059-backfill-task-notifications
+      author: veportal
+      comment: Create notifications for existing active tasks for their Group Mentor and TA.
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              INSERT INTO notifications (user_id, title, body, link_url, read_at, created_at, updated_at)
+              SELECT recipient.id,
+                     'Existing task assigned',
+                     CONCAT(task.title, ' · ', grp.name, ' · ', course.code),
+                     CONCAT('/class-sessions/', session.id),
+                     NULL,
+                     CURRENT_TIMESTAMP(6),
+                     CURRENT_TIMESTAMP(6)
+              FROM session_tasks task
+              JOIN class_sessions session ON session.id = task.session_id
+              JOIN course_groups grp ON grp.id = session.group_id
+              JOIN courses course ON course.id = session.course_id
+              JOIN users recipient ON recipient.id = grp.mentor_id OR recipient.id = grp.ta_id
+              WHERE task.status = 'ACTIVE'
+                AND NOT EXISTS (
+                    SELECT 1
+                    FROM notifications existing
+                    WHERE existing.user_id = recipient.id
+                      AND existing.link_url = CONCAT('/class-sessions/', session.id)
+                      AND existing.title IN ('New task assigned', 'Existing task assigned')
+                      AND existing.body LIKE CONCAT(task.title, '%')
+                );
+      rollback:
+        - sql:
+            splitStatements: false
+            sql: |
+              DELETE FROM notifications
+              WHERE title = 'Existing task assigned';

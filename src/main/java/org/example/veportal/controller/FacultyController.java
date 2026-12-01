@@ -672,7 +672,7 @@ public class FacultyController {
         session.setSessionDate(sessionDate);
         session.setStartTime(startTime);
         session.setEndTime(endTime);
-        String room = body.room() == null || body.room().isBlank() ? "SH-1" : body.room().trim();
+        String room = body.room() == null || body.room().isBlank() ? "SH1" : body.room().trim();
         roomRepository.findByCodeIgnoreCase(room).filter(Room::isActive)
                 .orElseThrow(() -> new BusinessException("Select an active room from master data"));
         session.setRoom(room);
@@ -682,6 +682,8 @@ public class FacultyController {
         activityService.record(currentUser, ActivityKind.SESSION, "Session scheduled",
                 (saved.getTitle() == null ? saved.getTopic() : saved.getTitle()) + " · " + saved.getSessionDate() + " · " + saved.getStartTime() + "–" + saved.getEndTime(),
                 "/class-sessions/" + saved.getId(), group.getName(), course, group);
+        activityService.notifyGroupUsers(group, currentUser, "New class session scheduled",
+                saved.getTopic() + " · " + saved.getSessionDate(), "/class-sessions/" + saved.getId());
 
         Chapter chapter = saved.getChapter();
         ClassSessionListItem item = new ClassSessionListItem(
@@ -747,6 +749,8 @@ public class FacultyController {
         activityService.record(user, ActivityKind.SESSION, "Session updated",
                 session.getTitle() + " · " + session.getSessionDate() + " · " + session.getStartTime() + "–" + session.getEndTime(),
                 "/class-sessions/" + session.getId(), group.getName(), session.getCourse(), group);
+        activityService.notifyGroupUsers(group, user, "Class session updated",
+                session.getTitle() + " · " + session.getSessionDate(), "/class-sessions/" + session.getId());
         return ResponseEntity.ok(ApiResponse.success(null, "Class session updated"));
     }
 
@@ -774,6 +778,7 @@ public class FacultyController {
         }
         activityService.record(user, ActivityKind.SESSION, "Session deleted", sessionDescription,
                 "/class-sessions", sessionGroup.getName(), sessionCourse, sessionGroup);
+        activityService.notifyGroupUsers(sessionGroup, user, "Class session deleted", sessionDescription, "/class-sessions");
         return ResponseEntity.ok(ApiResponse.success(null, "Class session deleted"));
     }
 

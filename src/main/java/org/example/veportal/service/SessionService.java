@@ -257,7 +257,7 @@ public class SessionService {
         session.setSessionDate(java.time.LocalDate.parse(request.date()));
         session.setStartTime(request.startTime());
         session.setEndTime(request.endTime());
-        String room = request.room() == null || request.room().isBlank() ? "SH-1" : request.room().trim();
+        String room = request.room() == null || request.room().isBlank() ? "SH1" : request.room().trim();
         validateRoom(room);
         session.setRoom(room);
         session.setFaculty(currentUser);

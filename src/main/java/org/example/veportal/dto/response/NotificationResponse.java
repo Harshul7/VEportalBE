@@ -5,6 +5,7 @@ public record NotificationResponse(
         String title,
         String body,
         String time,
+        String createdAt,
         Boolean read,
         String href
 ) {

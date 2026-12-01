@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: 058-default-rooms-sh1-sh2
+      author: ve-portal
+      comment: Limit active room choices to SH1 and SH2 while preserving older room records.
+      changes:
+        - sql:
+            sql: |
+              UPDATE rooms SET active = FALSE, updated_at = CURRENT_TIMESTAMP(6), updated_by = 'system'
+              WHERE code NOT IN ('SH1', 'SH2');
+              INSERT INTO rooms (code, active, display_order)
+              SELECT 'SH1', TRUE, 1 WHERE NOT EXISTS (SELECT 1 FROM rooms WHERE code = 'SH1');
+              INSERT INTO rooms (code, active, display_order)
+              SELECT 'SH2', TRUE, 2 WHERE NOT EXISTS (SELECT 1 FROM rooms WHERE code = 'SH2');
+              UPDATE rooms SET active = TRUE, display_order = 1, updated_at = CURRENT_TIMESTAMP(6), updated_by = 'system' WHERE code = 'SH1';
+              UPDATE rooms SET active = TRUE, display_order = 2, updated_at = CURRENT_TIMESTAMP(6), updated_by = 'system' WHERE code = 'SH2';

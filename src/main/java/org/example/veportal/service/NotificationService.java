@@ -1,6 +1,7 @@
 package org.example.veportal.service;
 
 import java.util.List;
+import java.time.ZoneId;
 import org.example.veportal.dto.response.NotificationResponse;
 import org.example.veportal.entity.UserAccount;
 import org.example.veportal.repository.NotificationRepository;
@@ -30,6 +31,7 @@ public class NotificationService {
                         notification.getTitle(),
                         notification.getBody(),
                         RelativeTime.format(notification.getCreatedAt()),
+                        notification.getCreatedAt().atZone(ZoneId.of("Asia/Kolkata")).toOffsetDateTime().toString(),
                         notification.isRead(),
                         notification.getLinkUrl()
                 ))

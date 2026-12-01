@@ -1200,6 +1200,12 @@ public class AdminController {
             activityService.record(authenticatedUserProvider.currentUser(), ActivityKind.GROUP_MAPPING,
                     "Group mapping created", changes.toString(), "/admin/mapping?groupId=" + savedGroup.getId(),
                     savedGroup.getName(), savedGroup.getCourse(), savedGroup);
+            notifyGroupAssignment(savedGroup, savedGroup.getMentor(), "You have been assigned as Group Mentor");
+            notifyGroupAssignment(savedGroup, savedGroup.getTeachingAssistant(), "You have been assigned as Teaching Assistant");
+        } else {
+            activityService.record(authenticatedUserProvider.currentUser(), ActivityKind.GROUP_MAPPING,
+                    "Group created", "Created without a Group Mentor or Teaching Assistant", "/admin/mapping?groupId=" + savedGroup.getId(),
+                    savedGroup.getName(), savedGroup.getCourse(), savedGroup);
         }
         return ResponseEntity.ok(ApiResponse.success(toCourseGroupItem(savedGroup), "Group created"));
     }
@@ -1254,8 +1260,24 @@ public class AdminController {
             activityService.record(authenticatedUserProvider.currentUser(), ActivityKind.GROUP_MAPPING,
                     "Group mapping updated", changes.toString(), "/admin/mapping?groupId=" + groupId,
                     savedGroup.getName(), savedGroup.getCourse(), savedGroup);
+            if (mentorChanged) {
+                notifyGroupAssignment(savedGroup, previousMentor, "Your Group Mentor assignment has ended");
+                notifyGroupAssignment(savedGroup, savedGroup.getMentor(), "Your Group Mentor assignment was updated");
+            }
+            if (taChanged) {
+                notifyGroupAssignment(savedGroup, previousTa, "Your Teaching Assistant assignment has ended");
+                notifyGroupAssignment(savedGroup, savedGroup.getTeachingAssistant(), "Your Teaching Assistant assignment was updated");
+            }
         }
         return ResponseEntity.ok(ApiResponse.success(toCourseGroupItem(savedGroup), "Group updated"));
+    }
+
+    private void notifyGroupAssignment(CourseGroup group, UserAccount recipient, String title) {
+        if (recipient == null) return;
+        String courseLabel = group.getCourse() == null ? "the assigned course" : group.getCourse().getCode() + " · " + group.getCourse().getName();
+        activityService.notifyUser(recipient, title,
+                group.getName() + " · " + courseLabel,
+                "/my-group");
     }
 
     @DeleteMapping("/course-groups/{groupId}")

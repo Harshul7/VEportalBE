@@ -103,9 +103,16 @@ public class TaskService {
             activityService.record(actor, org.example.veportal.entity.ActivityKind.TASK,
                     "Task assigned: " + saved.getTitle(),
                     "Assigned to " + group.getName() + " by " + actor.getFullName(),
-                    "/tasks", group.getName(), saved.getSession().getCourse());
-            if (group.getMentor() != null) activityService.notifyUser(group.getMentor(), "New group assignment", saved.getTitle(), "/class-sessions/" + sessionId);
-            if (group.getTeachingAssistant() != null) activityService.notifyUser(group.getTeachingAssistant(), "New group assignment", saved.getTitle(), "/class-sessions/" + sessionId);
+                    "/tasks", group.getName(), saved.getSession().getCourse(), group);
+            activityService.notifyAllGroupUsers(group,
+                    "New task assigned",
+                    saved.getTitle() + " · " + group.getName() + " · " + saved.getSession().getCourse().getCode(),
+                    "/class-sessions/" + sessionId);
+        } else {
+            activityService.record(actor, org.example.veportal.entity.ActivityKind.TASK,
+                    "Task assigned: " + saved.getTitle(),
+                    "Task created for " + saved.getSession().getCourse().getName(),
+                    "/tasks", null, saved.getSession().getCourse());
         }
         return toResponse(saved);
     }
@@ -218,8 +225,9 @@ public class TaskService {
 
     private String normalizeType(String type) {
         String value = type == null ? "" : type.trim().toUpperCase().replace(' ', '_');
-        if (!List.of("ASSIGNMENT", "HOMEWORK", "WRITTEN_ASSISTANCE", "OTHER").contains(value)) {
-            throw new BusinessException("Task type must be Assignment, Homework, Written Assistance, or Other");
+        if ("WRITTEN_ASSISTANCE".equals(value)) value = "WRITTEN_ASSESSMENT";
+        if (!List.of("ASSIGNMENT", "HOMEWORK", "WRITTEN_ASSESSMENT", "OTHER").contains(value)) {
+            throw new BusinessException("Task type must be Assignment, Homework, Written Assessment, or Other");
         }
         return value;
     }
