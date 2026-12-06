@@ -117,3 +117,7 @@ databaseChangeLog:
       file: db/changelog/changes/058-default-rooms-sh1-sh2.yaml
   - include:
       file: db/changelog/changes/059-backfill-task-notifications.yaml
+  - include:
+      file: db/changelog/changes/060-archive-orphan-active-courses.yaml
+  - include:
+      file: db/changelog/changes/061-portal-resources.yaml

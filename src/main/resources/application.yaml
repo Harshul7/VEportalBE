@@ -2,6 +2,12 @@ spring:
   application:
     name: VEPortalBE
 
+  servlet:
+    multipart:
+      # Resource books and media commonly exceed Tomcat's 1 MB default.
+      max-file-size: ${VEPORTAL_MAX_UPLOAD_SIZE:50MB}
+      max-request-size: ${VEPORTAL_MAX_REQUEST_SIZE:55MB}
+
   datasource:
     url: ${VEPORTAL_DB_URL:jdbc:mysql://localhost:3306/veportal?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
     username: ${VEPORTAL_DB_USERNAME:root}

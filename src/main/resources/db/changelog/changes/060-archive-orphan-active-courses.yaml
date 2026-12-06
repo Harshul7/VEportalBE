@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 060-archive-orphan-active-courses
+      author: veportal
+      comment: Archive legacy active course offerings that are not linked to an academic year.
+      changes:
+        - sql:
+            sql: UPDATE courses SET status = 'ARCHIVED' WHERE academic_year_id IS NULL AND status = 'ACTIVE'
+      rollback:
+        - sql:
+            sql: UPDATE courses SET status = 'ACTIVE' WHERE academic_year_id IS NULL AND status = 'ARCHIVED' AND code = 'VE1'

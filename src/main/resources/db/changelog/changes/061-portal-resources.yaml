@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 061-portal-resources
+      author: veportal
+      changes:
+        - createTable:
+            tableName: portal_resources
+            columns:
+              - column: {name: id, type: bigint, autoIncrement: true, constraints: {primaryKey: true, nullable: false}}
+              - column: {name: title, type: varchar(200), constraints: {nullable: false}}
+              - column: {name: category, type: varchar(30), constraints: {nullable: false}}
+              - column: {name: resource_type, type: varchar(30), constraints: {nullable: false}}
+              - column: {name: description, type: varchar(1000)}
+              - column: {name: external_url, type: varchar(1000)}
+              - column: {name: file_name, type: varchar(255)}
+              - column: {name: storage_key, type: varchar(255)}
+              - column: {name: content_type, type: varchar(150)}
+              - column: {name: uploaded_by_id, type: bigint}
+              - column: {name: created_at, type: datetime(6), defaultValueComputed: CURRENT_TIMESTAMP(6), constraints: {nullable: false}}
+              - column: {name: created_by, type: varchar(120)}
+              - column: {name: updated_at, type: datetime(6), defaultValueComputed: CURRENT_TIMESTAMP(6), constraints: {nullable: false}}
+              - column: {name: updated_by, type: varchar(120)}
+        - addForeignKeyConstraint: {baseTableName: portal_resources, baseColumnNames: uploaded_by_id, referencedTableName: users, referencedColumnNames: id, constraintName: fk_portal_resources_uploader, onDelete: SET NULL}
+        - sql:
+            sql: |
+              INSERT INTO portal_resources (title, category, resource_type, description, external_url, created_at, updated_at)
+              VALUES ('Best practices for value education facilitation', 'BEST_PRACTICE', 'LINK', 'Shared guidance for planning reflective, participatory and learner-centred sessions.', 'https://www.uhv.org.in/highereducation', CURRENT_TIMESTAMP(6), CURRENT_TIMESTAMP(6)),
+                     ('Universal Human Values course materials', 'BEST_PRACTICE', 'LINK', 'Reference books and course material for value education teaching.', 'https://www.uhv.org.in/UHV-II_Course_Material', CURRENT_TIMESTAMP(6), CURRENT_TIMESTAMP(6));
+      rollback:
+        - dropTable: {tableName: portal_resources}

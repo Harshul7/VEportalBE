@@ -1,0 +1,89 @@
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :resolveMainClassName
+
+> Task :bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-06T18:15:56.770+05:30  INFO 21276 --- [VEPortalBE] [           main] o.example.veportal.VePortalApplication   : Starting VePortalApplication using Java 21.0.12.1 with PID 21276 (C:\Users\91949\IdeaProjects\VEPortalBE\build\classes\java\main started by 91949 in C:\Users\91949\IdeaProjects\VEPortalBE)
+2026-12-06T18:15:56.777+05:30  INFO 21276 --- [VEPortalBE] [           main] o.example.veportal.VePortalApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T18:15:57.841+05:30  INFO 21276 --- [VEPortalBE] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T18:15:58.014+05:30  INFO 21276 --- [VEPortalBE] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 163 ms. Found 33 JPA repository interfaces.
+2026-12-06T18:15:58.961+05:30  INFO 21276 --- [VEPortalBE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-06T18:15:58.978+05:30  INFO 21276 --- [VEPortalBE] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T18:15:58.978+05:30  INFO 21276 --- [VEPortalBE] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-06T18:15:59.067+05:30  INFO 21276 --- [VEPortalBE] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2227 ms
+2026-12-06T18:15:59.385+05:30  INFO 21276 --- [VEPortalBE] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-06T18:15:59.580+05:30  INFO 21276 --- [VEPortalBE] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@16ea0f22
+2026-12-06T18:15:59.580+05:30  INFO 21276 --- [VEPortalBE] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-06T18:16:01.378+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.changelog                      : Reading from veportal.databasechangelog
+2026-12-06T18:16:01.890+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.lockservice                    : Successfully acquired change log lock
+2026-12-06T18:16:01.890+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.command                        : Using deploymentId: 6561159360
+2026-12-06T18:16:01.894+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.changelog                      : Reading from veportal.databasechangelog
+2026-12-06T18:16:01.937+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.ui                             : Running Changeset: db/changelog/changes/061-portal-resources.yaml::061-portal-resources::veportal
+2026-12-06T18:16:02.003+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.changelog                      : Table portal_resources created
+2026-12-06T18:16:02.108+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.changelog                      : Foreign key constraint added to portal_resources (uploaded_by_id)
+2026-12-06T18:16:02.125+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.changelog                      : Custom SQL executed
+2026-12-06T18:16:02.130+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.changelog                      : ChangeSet db/changelog/changes/061-portal-resources.yaml::061-portal-resources::veportal ran successfully in 187ms
+2026-12-06T18:16:02.150+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.util                           : UPDATE SUMMARY
+2026-12-06T18:16:02.150+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.util                           : Run:                          1
+2026-12-06T18:16:02.150+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.util                           : Previously run:              63
+2026-12-06T18:16:02.150+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.util                           : Filtered out:                 0
+2026-12-06T18:16:02.150+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.util                           : -------------------------------
+2026-12-06T18:16:02.150+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.util                           : Total change sets:           64
+2026-12-06T18:16:02.150+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.util                           : Update summary generated
+2026-12-06T18:16:02.155+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.command                        : Update command completed successfully.
+2026-12-06T18:16:02.156+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.ui                             : Liquibase: Update has been successful. Rows affected: 2
+2026-12-06T18:16:02.161+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.lockservice                    : Successfully released change log lock
+2026-12-06T18:16:02.161+05:30  INFO 21276 --- [VEPortalBE] [           main] liquibase.command                        : Command execution complete
+2026-12-06T18:16:02.404+05:30  INFO 21276 --- [VEPortalBE] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-06T18:16:02.595+05:30  INFO 21276 --- [VEPortalBE] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-06T18:16:03.446+05:30  INFO 21276 --- [VEPortalBE] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T18:16:03.562+05:30  INFO 21276 --- [VEPortalBE] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/veportal?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.46
+	Default catalog/schema: veportal/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-06T18:16:05.962+05:30  INFO 21276 --- [VEPortalBE] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-06T18:16:05.976+05:30  INFO 21276 --- [VEPortalBE] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T18:16:06.066+05:30  INFO 21276 --- [VEPortalBE] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-06T18:16:08.260+05:30  WARN 21276 --- [VEPortalBE] [           main] o.example.veportal.service.MailService   : SMTP is not configured (set VEPORTAL_MAIL_USERNAME / VEPORTAL_MAIL_PASSWORD). Credential emails will be logged instead of sent.
+2026-12-06T18:16:09.084+05:30  INFO 21276 --- [VEPortalBE] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name appUserDetailsService
+2026-12-06T18:16:09.806+05:30  INFO 21276 --- [VEPortalBE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-06T18:16:09.814+05:30  INFO 21276 --- [VEPortalBE] [           main] o.example.veportal.VePortalApplication   : Started VePortalApplication in 13.674 seconds (process running for 14.261)
+2026-12-06T18:16:59.304+05:30  INFO 21276 --- [VEPortalBE] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T18:16:59.304+05:30  INFO 21276 --- [VEPortalBE] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T18:16:59.304+05:30  INFO 21276 --- [VEPortalBE] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+
+> Task :bootRun FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':bootRun' (registered by plugin 'org.springframework.boot').
+> Process 'command 'C:\Program Files\Microsoft\jdk-21.0.12.101-hotspot\bin\java.exe'' finished with non-zero exit value -1 (NTSTATUS 0xFFFFFFFF)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 9m 5s
+4 actionable tasks: 2 executed, 2 up-to-date

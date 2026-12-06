@@ -202,9 +202,13 @@ public class AdminController {
             @RequestParam(required = false) Long groupId,
             @RequestParam(required = false) LocalDate fromDate,
             @RequestParam(required = false) LocalDate toDate) {
+        AcademicYear current = academicYearRepository.findByCurrentTrue().orElse(null);
+        Long effectiveAcademicYearId = academicYearId != null
+                ? academicYearId
+                : current == null ? null : current.getId();
         var filteredCourses = courseRepository.findAll().stream()
                 .filter(c -> "ACTIVE".equalsIgnoreCase(c.getStatus()))
-                .filter(c -> academicYearId == null || (c.getAcademicYear() != null && academicYearId.equals(c.getAcademicYear().getId())))
+                .filter(c -> effectiveAcademicYearId == null || (c.getAcademicYear() != null && effectiveAcademicYearId.equals(c.getAcademicYear().getId())))
                 .filter(c -> courseId == null || courseId.equals(c.getId())).toList();
         var filteredCourseIds = filteredCourses.stream().map(Course::getId).collect(java.util.stream.Collectors.toSet());
         var filteredGroups = courseGroupRepository.findAll().stream().filter(g -> filteredCourseIds.contains(g.getCourse().getId())).filter(g -> groupId == null || groupId.equals(g.getId())).toList();
@@ -227,7 +231,6 @@ public class AdminController {
         long totalAttendance = filteredSessions.stream().flatMap(s -> attendanceRepository.findWithStudentBySessionId(s.getId()).stream()).count();
         long presentAttendance = filteredSessions.stream().flatMap(s -> attendanceRepository.findWithStudentBySessionId(s.getId()).stream()).filter(a -> a.getStatus() == org.example.veportal.entity.AttendanceStatus.PRESENT).count();
         double attendancePercent = totalAttendance == 0 ? 0.0 : presentAttendance * 100.0 / totalAttendance;
-        AcademicYear current = academicYearRepository.findByCurrentTrue().orElse(null);
         long totalChapters = chapterRepository.count();
         String currentYear = current != null ? current.getName() : "2025-2026";
 
@@ -1130,7 +1133,7 @@ public class AdminController {
     public ResponseEntity<ApiResponse<List<CourseListItem>>> coursesByYear(@PathVariable Long yearId) {
         List<CourseListItem> courses = courseRepository.findByAcademicYearIdOrderByCodeAsc(yearId)
                 .stream()
-                .filter(course -> !"ARCHIVED".equalsIgnoreCase(course.getStatus()))
+                .filter(course -> "ACTIVE".equalsIgnoreCase(course.getStatus()))
                 .map(this::toCourseItem)
                 .toList();
         return ResponseEntity.ok(ApiResponse.success(courses, "Courses retrieved"));
@@ -1766,7 +1769,12 @@ public class AdminController {
                 .sorted(Comparator.comparing(Student::getFullName, String.CASE_INSENSITIVE_ORDER))
                 .map(student -> new GroupStudentItem(student.getId(), student.getStudentCode(), student.getFullName(), student.getEmail(), student.getProgramme(), student.getBatch()))
                 .toList();
-        return new CourseGroupItem(group.getId(), group.getName(), mentor == null ? null : mentor.getId(), mentor == null ? null : mentor.getFullName(), mentor == null ? null : mentor.getEmail(), ta == null ? null : ta.getId(), ta == null ? null : ta.getFullName(), ta == null ? null : ta.getEmail(), studentCount, students, sessions);
+        return new CourseGroupItem(group.getId(), group.getName(), mentor == null ? null : mentor.getId(), mentor == null ? null : mentor.getFullName(), contactEmail(mentor), ta == null ? null : ta.getId(), ta == null ? null : ta.getFullName(), contactEmail(ta), studentCount, students, sessions);
+    }
+
+    private String contactEmail(UserAccount user) {
+        if (user == null || user.getEmail() == null || user.getEmail().isBlank()) return null;
+        return user.getEmail().trim();
     }
 
     private void recordTaAssignment(CourseGroup group, UserAccount ta, String reason) {
