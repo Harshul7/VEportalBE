@@ -58,3 +58,6 @@
 2026-12-06T19:38:11.834+05:30  INFO 20964 --- [VEPortalBE] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name appUserDetailsService
 2026-12-06T19:38:12.380+05:30  INFO 20964 --- [VEPortalBE] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
 2026-12-06T19:38:12.382+05:30  INFO 20964 --- [VEPortalBE] [           main] o.example.veportal.VePortalApplication   : Started VePortalApplication in 11.383 seconds (process running for 11.825)
+2026-12-06T19:38:59.315+05:30  INFO 20964 --- [VEPortalBE] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T19:38:59.315+05:30  INFO 20964 --- [VEPortalBE] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T19:38:59.317+05:30  INFO 20964 --- [VEPortalBE] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
